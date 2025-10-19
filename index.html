@@ -1,0 +1,309 @@
+<!DOCTYPE HTML>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>💙 Blue Heart & Memories 💙</title>
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: radial-gradient(circle at center, #001020 0%, #000 90%);
+  overflow: hidden;
+  font-family: "Segoe UI", sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========================== */
+/* KHU VỰC TRÊN - TRÁI TIM & ẢNH */
+#topSection {
+  position: relative;
+flex: 0; height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#blueboard {
+  position: relative;
+  width: 600px;
+  height: 600px;
+}
+canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+/* ẢNH HIỆN Ở NỬA TRÊN, LẤP LÁNH RỒI BIẾN MẤT */
+.photo {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 25px #00bfff;
+  opacity: 0;
+  transform: scale(0.8);
+  animation: fadeAround 10s ease-in-out infinite;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@keyframes fadeAround {
+  0%, 100% { opacity: 0; transform: scale(0.8); }
+  20%, 80% { opacity: 1; transform: scale(1); }
+}
+
+/* VỊ TRÍ ẢNH - NỬA TRÊN MÀN HÌNH */
+.photo:nth-child(2) { top: 5%; left: 50%; transform: translate(-50%, 0); animation-delay: 0s; }
+.photo:nth-child(3) { top: 10%; left: 80%; animation-delay: 1.5s; }
+.photo:nth-child(4) { top: 25%; left: 90%; animation-delay: 3s; }
+.photo:nth-child(5) { top: 35%; left: 70%; animation-delay: 4.5s; }
+.photo:nth-child(6) { top: 30%; left: 25%; animation-delay: 6s; }
+.photo:nth-child(7) { top: 10%; left: 10%; animation-delay: 7.5s; }
+.photo:nth-child(8) { top: 20%; left: 40%; animation-delay: 9s; }
+
+/* ========================== */
+/* KHU VỰC DƯỚI - CHỮ BAY LÊN */
+#bottomSection {
+  position: relative;
+ position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.letter-container {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+}
+.line {
+  color: #00eaff;
+  font-size: 22px;
+  text-shadow: 0 0 10px #00eaff, 0 0 30px #0099ff;
+  opacity: 0;
+  transform: none;
+  animation-name: floatUp;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: forwards;
+}
+@keyframes floatUp {
+    /* 0% (Hiện): Chữ mờ dần vào */
+    0% { opacity: 0; }
+    
+    /* 15% (Hiện rõ): Hoàn tất hiện */
+    15% { opacity: 1; }
+    
+    /* 85% (Chuẩn bị biến mất): Giữ trạng thái hiện rõ */
+    85% { opacity: 1; } 
+    
+    /* 100% (Ẩn): Hoàn tất biến mất */
+    100% { opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- PHẦN TRÊN: TRÁI TIM + ẢNH -->
+<div id="topSection">
+  <div id="blueboard">
+    <canvas id="heartCanvas"></canvas>
+
+    <!-- ẢNH QUANH TRÁI TIM (NỬA TRÊN) -->
+    <div class="photo"><img src="https://i.imgur.com/e6tYjzm.jpeg"></div>
+    <div class="photo"><img src="https://i.imgur.com/eTllqAS.jpeg"></div>
+     <div class="photo"><img src="https://i.imgur.com/chsNlJw.jpeg"></div>
+      <div class="photo"><img src="https://i.imgur.com/slgrve6.jpeg"></div>
+       <div class="photo"><img src="https://i.imgur.com/dLN46nw.jpeg"></div>
+        <div class="photo"><img src="https://i.imgur.com/SoYoABV.jpeg"></div>
+         <div class="photo"><img src="https://i.imgur.com/MnB3XNR.jpeg"></div>
+          <div class="photo"><img src="https://i.imgur.com/sj72ckF.jpeg"></div>
+           <div class="photo"><img src="https://i.imgur.com/pzx5moC.jpeg"></div>
+            <div class="photo"><img src="https://i.imgur.com/ZkMQjup.jpeg"></div>
+             <div class="photo"><img src="https://i.imgur.com/DTzIwGO.jpeg"></div>
+              <div class="photo"><img src="https://i.imgur.com/PM5h2ag.jpeg"></div>
+               <div class="photo"><img src="https://i.imgur.com/mpKg3pv.jpeg"></div>
+                <div class="photo"><img src="https://i.imgur.com/owg3QeK.jpeg"></div>
+                 <div class="photo"><img src="https://i.imgur.com/xZCUxvr.jpeg"></div>
+                  <div class="photo"><img src="https://i.imgur.com/CqFxOQH.jpeg"></div>
+                   <div class="photo"><img src="https://i.imgur.com/nVOUZbr.jpeg"></div>
+  </div>
+</div>
+
+<!-- PHẦN DƯỚI: TÂM THƯ -->
+<div id="bottomSection">
+  <div class="letter-container" id="letterContainer"></div>
+</div>
+
+<script>
+/* ---------- HIỆU ỨNG TRÁI TIM ---------- */
+const settings = {
+  particles: { length: 1200, duration: 2, velocity: 120, effect: -1.3, size: 14, color: '#00bfff' },
+};
+(function(){
+  const Point=function(x=0,y=0){this.x=x;this.y=y};
+  Point.prototype.clone=function(){return new Point(this.x,this.y)};
+  Point.prototype.length=function(l){if(l===undefined)return Math.sqrt(this.x*this.x+this.y*this.y);
+    this.normalize();this.x*=l;this.y*=l;return this;};
+  Point.prototype.normalize=function(){const l=this.length();this.x/=l;this.y/=l;return this};
+
+  const Particle=function(){this.position=new Point();this.velocity=new Point();this.acceleration=new Point();this.age=0};
+  Particle.prototype.initialize=function(x,y,dx,dy){
+    this.position.x=x;this.position.y=y;
+    this.velocity.x=dx;this.velocity.y=dy;
+    this.acceleration.x=dx*settings.particles.effect;
+    this.acceleration.y=dy*settings.particles.effect;
+    this.age=0;
+  };
+  Particle.prototype.update=function(dt){
+    this.position.x+=this.velocity.x*dt;
+    this.position.y+=this.velocity.y*dt;
+    this.velocity.x+=this.acceleration.x*dt;
+    this.velocity.y+=this.acceleration.y*dt;
+    this.age+=dt;
+  };
+  Particle.prototype.draw=function(ctx,img){
+    function ease(t){return (--t)*t*t+1;}
+    const size=img.width*ease(this.age/settings.particles.duration);
+    ctx.globalAlpha=1-this.age/settings.particles.duration;
+    ctx.drawImage(img,this.position.x-size/2,this.position.y-size/2,size,size);
+  };
+
+  const ParticlePool=function(len){
+    let p=new Array(len);for(let i=0;i<len;i++)p[i]=new Particle();
+    let active=0,free=0;const dur=settings.particles.duration;
+    this.add=function(x,y,dx,dy){p[free].initialize(x,y,dx,dy);
+      free=(free+1)%len;if(free===active)active=(active+1)%len;};
+    this.update=function(dt){if(active<free){for(let i=active;i<free;i++)p[i].update(dt);}
+      else{for(let i=active;i<len;i++)p[i].update(dt);for(let i=0;i<free;i++)p[i].update(dt);}
+      while(p[active].age>=dur&&active!==free){active=(active+1)%len;}};
+    this.draw=function(ctx,img){if(active<free){for(let i=active;i<free;i++)p[i].draw(ctx,img);}
+      else{for(let i=active;i<len;i++)p[i].draw(ctx,img);for(let i=0;i<free;i++)p[i].draw(ctx,img);}};
+  };
+
+  const canvas=document.getElementById('heartCanvas'),ctx=canvas.getContext('2d');
+  const particles=new ParticlePool(settings.particles.length);
+  const rate=settings.particles.length/settings.particles.duration;
+  let time;
+  function pointOnHeart(t){
+    return new Point(160*Math.pow(Math.sin(t),3),
+      - (130*Math.cos(t)-50*Math.cos(2*t)-20*Math.cos(3*t)-10*Math.cos(4*t)));
+  }
+  const img=(function(){
+    const c=document.createElement('canvas'),cx=c.getContext('2d');
+    c.width=settings.particles.size;c.height=settings.particles.size;
+    function to(t){const p=pointOnHeart(t);
+      p.x=settings.particles.size/2+p.x*settings.particles.size/350;
+      p.y=settings.particles.size/2+p.y*settings.particles.size/350;return p;}
+    cx.beginPath();let t=-Math.PI,p=to(t);cx.moveTo(p.x,p.y);
+    while(t<Math.PI){t+=0.02;p=to(t);cx.lineTo(p.x,p.y);}
+    cx.closePath();cx.fillStyle=settings.particles.color;cx.shadowBlur=20;cx.shadowColor=settings.particles.color;cx.fill();
+    const i=new Image();i.src=c.toDataURL();return i;
+  })();
+  function render(){
+    requestAnimationFrame(render);
+    const newTime=new Date().getTime()/1000,dt=newTime-(time||newTime);time=newTime;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    const amt=rate*dt;
+    for(let i=0;i<amt;i++){const pos=pointOnHeart(Math.PI-2*Math.PI*Math.random());
+      const dir=pos.clone().length(settings.particles.velocity);
+      particles.add(canvas.width/2+pos.x,canvas.height/2+pos.y,dir.x,dir.y);}
+    particles.update(dt);particles.draw(ctx,img);
+  }
+  function resize(){canvas.width=canvas.clientWidth;canvas.height=canvas.clientHeight;}
+  window.addEventListener('resize',resize);resize();setTimeout(render,10);
+})();
+/* ---------- CHỮ TÂM THƯ (CÓ THỜI GIAN HIỂN THỊ RIÊNG BIỆT) ---------- */
+const letterContainer = document.getElementById("letterContainer");
+
+// Cấu trúc mới: { text: "Nội dung", duration: X }
+// Duration là số giây chữ sẽ hiện rõ (tồn tại), sau đó sẽ có thêm 3s để mờ dần.
+const lines = [
+    { text: "Hôm nay là ngày 20-10 là ngày Phụ Nữ Việt Nam", duration: 3 }, 
+    { text: "Thật ra anh cũng suy nghĩ lắm là hong biết có nên gửi cho em hong vì hiện tại anh hong biết lấy thân phận gì để gửi em lời chúc này.", duration: 6 }, 
+    { text: "Anh rất sợ là sẽ làm em cảm thấy phiền muộn vì dạo gần đây anh biết em rất mệt mỏi và áp lực.", duration: 6 }, 
+    { text: "    Nhưng mà anh nghĩ tới nghĩ lui, cô gái nào cũng nhận được lời chúc vào ngày này thì tại sao vợ anh, người anh thương lại không có đúng hong, anh xin phép cho anh gọi em là vợ hôm nay nha~~ 😳", duration: 10 }, 
+    { text: "    thật lòng mà nói thì anh rất thương em ~ ~ thương ở đây không phải là thương hại mà là thương yêu vợ rất nhiều, thương bằng tấm lòng chân thành nàyy  ~~ 🥰", duration: 8 }, 
+    { text: "    ~~  vì thế nên anh vẫn luôn ở đây, vẫn luôn là chỗ dựa cho em những lúc mệt mỏi và yếu lòng nhất, lúc nào em cảm thấy hong ổn thì đừng ngần ngại mà hãy giải bày với anh anh luôn sẵn sàng lắng nghe mọi lúc vợ nhaa ~ ~", duration: 12 }, 
+    { text: "    Anh hong giỏi diễn tả cảm xúc bằng những con chữ âu vợ yêuuu. Để anh kể vợ nghe câu chuyện nhỏ nha, vợ biết anh với Hậu bạn anh thân lắm đúng hong, có lần anh vs nó nhắn tin xong lúc gặp nó nó hỏi anh là “ Bộ bạn giận tui hay sao hổm thấy bạn nt cọc dị” anh trích dẫn nguyên câu hỏi của nó á nha, cái anh mới nói là làm gì có nt bình thường đó hong có giận gì đâu. ", duration: 20 }, 
+    { text: "Vợ thấy đó thật ra anh hong giỏi diễn đạt qua tin nhắn hoi chứ hong phải cọc hay hong thương đâuu, nên là vợ cũng cho anh xin lỗi vợ nhiều nhaaa~~~😓", duration: 7 }, 
+    { text: "    ~~~ Anh cũng còn nhiều thứ muốn nói lắm nhưng mà hong biết diễn tả sao nunnn~~hihihi 😅", duration: 5 }, 
+    { text: "Hoi nói chung là hôm nay 20-10-2025 anh chúc vợ yêu ngày càng xinh đẹp hơn, dễ thương hơnn, luôn luôn gặp may mắn thành công…mọi điều tốt đẹp sẽ đến với vợ, mỗi ngày của vợ đều ngập tràn hạnh phúc vui vẻ, hong còn áp lực mệt mỏi và phiền muộn nhaaa ~ ~ tích cực lên vợ yêuuuu!!!!!!!!!!!!🍀🍀🍀🍀🍀", duration: 18 }, 
+    { text: "Vợ cứ yên tâm mà chiến đấu với cuộc sống, khó khăn mệt mỏi thì có anh sau lưng òii ~ ~", duration: 6 }, 
+    { text: "……", duration: 2 }, 
+    { text: "Nếu có được cơ hội, lời anh đã nói chắc chắn anh làm được, người ta hạnh phúc nhường nào em xứng đáng nhận được gấp trăm ngàn lần…", duration: 9 }, 
+    { text: "Hmmm hong biết có làm em thấy khó chịu khi đọc những lời này của anh hong, nếu có thì cho anh xin lỗi nhiều nha vợ ~~ ", duration: 7 }, 
+    { text: "~~ YÊU ~~ 💙", duration: 3 }, 
+    { text: "❤️❤️❤️", duration: 2 }, 
+    { text: "🥰🥰🥰", duration: 3 }
+];
+
+let currentLineIndex = 0;
+
+function showNextLine() {
+    if (currentLineIndex >= lines.length) {
+        currentLineIndex = 0; // Lặp lại từ dòng đầu
+    }
+
+    const currentLine = lines[currentLineIndex];
+    
+    // 1. Tính toán tổng thời gian hoạt hình (duration + 3 giây fade-in/out)
+    const fadeDuration = 3; // 1.5s để hiện, 1.5s để tắt (hoặc 3s tùy @keyframes)
+    const totalAnimationDuration = currentLine.duration + fadeDuration; 
+    const totalAnimationDuration_ms = totalAnimationDuration * 1000;
+
+    // 2. Xóa dòng cũ và tạo dòng mới
+    letterContainer.innerHTML = ""; 
+    
+    if (currentLine.text.trim() !== "") {
+        const line = document.createElement("div");
+        line.className = "line";
+        
+        // ÁP DỤNG THỜI GIAN ĐỘNG vào CSS animation-duration
+        line.style.animation = `floatUp ${totalAnimationDuration}s ease-in-out forwards`;
+        
+        line.textContent = currentLine.text;
+        letterContainer.appendChild(line);
+    }
+    
+    currentLineIndex++;
+
+    // 3. Đặt hẹn giờ để gọi lại hàm này sau khi dòng chữ cũ đã hoàn tất hoạt hình
+    setTimeout(showNextLine, totalAnimationDuration_ms); 
+}
+
+showNextLine();
+
+</script>
+
+<audio id="background-music" loop>
+    <source src="noinaycoanh.mp3" type="audio/mpeg">
+    Trình duyệt của bạn không hỗ trợ thẻ audio.
+</audio>
+
+<script>
+    const audio = document.getElementById('background-music');
+
+    // 1. CỐ GẮNG tự động phát ngay (Thường bị chặn)
+    audio.play().catch(error => {
+        // console.log("Tự động phát bị chặn, cần tương tác.");
+    });
+
+    // 2. Kích hoạt phát nhạc sau khi người dùng click (Cơ chế bắt buộc)
+    document.addEventListener('click', function activateAudio() {
+        audio.play().catch(error => {
+            // console.log("Đã kích hoạt sau tương tác.");
+        });
+        // Gỡ bỏ listener sau lần kích hoạt đầu tiên
+        document.removeEventListener('click', activateAudio);
+    });
+</script>
+
+    </body>
+    </html>
